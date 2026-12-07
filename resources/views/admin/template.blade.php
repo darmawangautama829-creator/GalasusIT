@@ -66,14 +66,12 @@ body {
     <h4 class="text-center fw-bold text-white pb-3 border-bottom border-secondary">
         Admin Panel
     </h4>
-
     <ul class="nav flex-column mt-3">
         <li class="nav-item">
             <a class="nav-link text-white" href="{{ route('admin.home') }}">
                 Dashboard
             </a>
         </li>
-
         <li class="nav-item">
             <a class="nav-link text-white" href="{{ route('admin.projects.index') }}">
                 Project
@@ -82,6 +80,30 @@ body {
         <li class="nav-item">
             <a class="nav-link text-white" href="{{ route('admin.user.index') }}">
                 Users
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-white" href="{{ route('admin.articles.index') }}">
+                <i class="bi bi-newspaper me-2"></i>
+                Artikel / Berita
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-white" href="{{ route('admin.company-profiles.index') }}">
+                <i class="bi bi-building me-2"></i>
+                Profil Perusahaan
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-white" href="{{ route('admin.services.index') }}">
+                <i class="bi bi-box-seam me-2"></i>
+                Produk / Layanan
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-white" href="{{ route('admin.galleries.index') }}">
+                <i class="bi bi-images me-2"></i>
+                Galeri
             </a>
         </li>
     </ul>
@@ -95,8 +117,6 @@ body {
         </form>
     </div>
 </div>
-    </form>
-    </div>
     <div class="admin-content">
         <div
             class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom bg-white p-3 rounded shadow-sm">
@@ -104,10 +124,13 @@ body {
             <span class="text-muted fw-semibold">Halo, {{ Auth::user()->name }}</span>
         </div>
         @if (session('success'))
-            <div class="alert alert-success" role="alert">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
                 {{ session('success') }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
+        @endif
+        @if ($errors->any())
+            <div class="alert alert-danger"><ul class="mb-0">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
         @endif
         @yield('content')
     </div>

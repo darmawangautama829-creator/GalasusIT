@@ -9,6 +9,9 @@
     </div>
 
     <div class="card-body">
+        @if($errors->any())
+            <div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
+        @endif
         <form action="{{ route('admin.projects.update', $project->id) }}"
               method="POST"
               enctype="multipart/form-data">
@@ -20,28 +23,28 @@
                 <label class="form-label">Judul Project</label>
                 <input type="text" name="title"
                        class="form-control"
-                       value="{{ $project->title }}" required>
+                       value="{{ old('title', $project->title) }}" required>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Deskripsi</label>
                 <textarea name="description"
                           class="form-control"
-                          rows="4" required>{{ $project->description }}</textarea>
+                          rows="4" required>{{ old('description', $project->description) }}</textarea>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Teknologi</label>
                 <input type="text" name="teknologi"
                        class="form-control"
-                       value="{{ $project->teknologi }}">
+                       value="{{ old('teknologi', $project->teknologi) }}">
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Status</label>
                 <input type="text" name="status"
                        class="form-control"
-                       value="{{ $project->status }}">
+                       value="{{ old('status', $project->status) }}">
             </div>
 
             <div class="mb-3">
