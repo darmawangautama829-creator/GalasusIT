@@ -34,10 +34,12 @@ Route::resource('company-profiles', CompanyProfileController::class)
     ->parameters(['company-profiles' => 'companyProfile'])->except(['show']);
 Route::resource('services', ServiceController::class)->except(['show']);
 Route::resource('galleries', GalleryController::class)->except(['show']);
-    Route::get('/', function () {
+Route::get('/', function () {
         $totalUsers = User::count();
         $totalProjects = GalasusIT::count();
         $projectsActive = GalasusIT::where('status', 'Aktif')->count();
+Route::get('/admin/projects/pdf', [ProjectController::class, 'exportPdf'])
+    ->name('admin.projects.pdf');
 
         return view('admin.home', compact('totalUsers', 'totalProjects', 'projectsActive'));
     })->name('home');

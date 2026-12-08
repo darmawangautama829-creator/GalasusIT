@@ -148,14 +148,19 @@ public function exportPdf()
         return $pdf->stream('projects.pdf');
     }
 
-    public function exportPdfById($id)
-    {
-        $project = GalasusIT::findOrFail($id);
+    public function exportPdfById($id) {
+    $project = GalasusIT::findOrFail($id);
 
-        $pdf = Pdf::loadView('admin.projects.pdf_single', compact('project'))
-            ->setPaper('a4', 'portrait');
-        
+    // Memproses file PHP biasa
+    ob_start();
 
-        return $pdf->stream('laporan-project-'.$project->id.'.pdf');
-    }
+    include resource_path('views/admin/projects/pdf_single.php');
+
+    $html = ob_get_clean();
+
+    $pdf = Pdf::loadHTML($html)
+        ->setPaper('a4', 'portrait');
+
+    return $pdf->stream('laporan-project-' . $project->id . '.pdf');
+}
 }

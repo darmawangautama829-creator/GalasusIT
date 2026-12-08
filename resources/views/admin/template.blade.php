@@ -24,7 +24,7 @@ body {
 
 .admin-sidebar {
     width: 250px;
-    background-color: #343a40;
+    background-color: #194a87;
     color: #fff;
     min-height: 100vh;
     position: fixed;
@@ -40,7 +40,7 @@ body {
 }
 
 .admin-sidebar .nav-link:hover {
-    background-color: #495057;
+    background-color: #12345e;
     text-decoration: none;
 }
 
@@ -64,7 +64,7 @@ body {
 <body>
 <div class="admin-sidebar shadow">
     <h4 class="text-center fw-bold text-white pb-3 border-bottom border-secondary">
-        Admin Panel
+        GALASUS IT SUPPORT
     </h4>
     <ul class="nav flex-column mt-3">
         <li class="nav-item">
@@ -84,25 +84,21 @@ body {
         </li>
         <li class="nav-item">
             <a class="nav-link text-white" href="{{ route('admin.articles.index') }}">
-                <i class="bi bi-newspaper me-2"></i>
                 Artikel / Berita
             </a>
         </li>
         <li class="nav-item">
             <a class="nav-link text-white" href="{{ route('admin.company-profiles.index') }}">
-                <i class="bi bi-building me-2"></i>
                 Profil Perusahaan
             </a>
         </li>
         <li class="nav-item">
             <a class="nav-link text-white" href="{{ route('admin.services.index') }}">
-                <i class="bi bi-box-seam me-2"></i>
                 Produk / Layanan
             </a>
         </li>
         <li class="nav-item">
             <a class="nav-link text-white" href="{{ route('admin.galleries.index') }}">
-                <i class="bi bi-images me-2"></i>
                 Galeri
             </a>
         </li>

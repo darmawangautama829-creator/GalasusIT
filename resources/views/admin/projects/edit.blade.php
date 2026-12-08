@@ -1,18 +1,28 @@
 @extends('admin.template')
 
-@section('title', 'Edit Project')
+@section('title', 'Edit Produk / Layanan')
 
 @section('content')
-<div class="card shadow-sm">
+
+<div class="card border-0 shadow-sm">
+
     <div class="card-header bg-white">
-        <h5>Edit Project</h5>
+        <h4 class="fw-bold mb-0">Edit Produk / Layanan</h4>
     </div>
 
     <div class="card-body">
-        @if($errors->any())
-            <div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
+
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul class="mb-0">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
         @endif
-        <form action="{{ route('admin.projects.update', $project->id) }}"
+
+        <form action="{{ route('admin.services.update', $service->id) }}"
               method="POST"
               enctype="multipart/form-data">
 
@@ -20,43 +30,69 @@
             @method('PUT')
 
             <div class="mb-3">
-                <label class="form-label">Judul Project</label>
-                <input type="text" name="title"
+                <label class="form-label">Nama Produk/Layanan</label>
+                <input type="text"
+                       name="name"
                        class="form-control"
-                       value="{{ old('title', $project->title) }}" required>
+                       value="{{ old('name', $service->name) }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Kategori</label>
+                <input type="text"
+                       name="category"
+                       class="form-control"
+                       value="{{ old('category', $service->category) }}"
+                       required>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Deskripsi</label>
                 <textarea name="description"
                           class="form-control"
-                          rows="4" required>{{ old('description', $project->description) }}</textarea>
+                          rows="4"
+                          required>{{ old('description', $service->description) }}</textarea>
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Teknologi</label>
-                <input type="text" name="teknologi"
+                <label class="form-label">Harga</label>
+                <input type="number"
+                       name="price"
                        class="form-control"
-                       value="{{ old('teknologi', $project->teknologi) }}">
+                       value="{{ old('price', $service->price) }}"
+                       required>
             </div>
 
             <div class="mb-3">
                 <label class="form-label">Status</label>
-                <input type="text" name="status"
-                       class="form-control"
-                       value="{{ old('status', $project->status) }}">
+                <select name="status" class="form-select" required>
+                    <option value="Aktif"
+                        {{ old('status', $service->status) == 'Aktif' ? 'selected' : '' }}>
+                        Aktif
+                    </option>
+
+                    <option value="Tidak Aktif"
+                        {{ old('status', $service->status) == 'Tidak Aktif' ? 'selected' : '' }}>
+                        Tidak Aktif
+                    </option>
+                </select>
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Gambar Project</label>
+                <label class="form-label">Gambar</label>
 
-                @if($project->image)
-                    <br>
-                    <img src="{{ asset('images/'.$project->image) }}"
-                         width="100" class="img-thumbnail mb-2">
+                @if ($service->image)
+                    <div class="mb-2">
+                        <img src="{{ asset('images/services/' . $service->image) }}"
+                             alt="{{ $service->name }}"
+                             style="width:150px; height:100px; object-fit:cover;"
+                             class="img-thumbnail">
+                    </div>
                 @endif
 
-                <input type="file" name="image"
+                <input type="file"
+                       name="image"
                        class="form-control"
                        accept="image/*">
 
@@ -65,16 +101,18 @@
                 </small>
             </div>
 
-            <button type="submit" class="btn btn-success">
-                Perbarui
+            <button type="submit" class="btn btn-primary">
+                Simpan Perubahan
             </button>
 
-            <a href="{{ route('admin.projects.index') }}"
+            <a href="{{ route('admin.services.index') }}"
                class="btn btn-secondary">
                 Kembali
             </a>
 
         </form>
+
     </div>
 </div>
+
 @endsection
