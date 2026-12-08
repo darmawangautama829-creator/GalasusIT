@@ -44,6 +44,10 @@
                     <input type="password" class="form-control" id="password" name="password" required>
                 </div>
                 <button type="submit" class="btn btn-primary btn-dark-blue w-100 py-2">Login</button>
+                <div class="text-center mt-3">
+                    <p>darmawan@gmail.com</p>
+                    <p>darmawan003.</p>
+                </div>
             </form>
         </div>
     </div>
